@@ -370,7 +370,7 @@ function fitModel(obj,targetLen,axis='z'){const b=new THREE.Box3().setFromObject
  const wrap=new THREE.Group();wrap.add(obj);return wrap}
 const MODEL_DEF={ /* name: [length, rotOffset] front conventions measured from preview render */
  sedan:[4.5,0],sports:[4.5,0],pickup:[5,0],police:[4.6,0],
- heli:[10.5,0],plane:[9.5,0],jet:[13,Math.PI],boat:[6.2,0]};
+ heli:[10.5,0],plane:[9.5,0],jet:[13,0],boat:[6.2,0]};
 async function vehicleMesh(kind){const g=await loadModel(kind);const [len,off]=MODEL_DEF[kind];
  const inner=skeletonClone(g.scene);inner.rotation.y=off;
  inner.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});

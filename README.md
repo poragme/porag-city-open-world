@@ -40,7 +40,19 @@ open `http://localhost:8000`. (ES modules need http, not file://.)
 
 ## Credits / licences
 
-- Hero character: Fuad's own Meshy model, dressed/rigged for Porag games.
+- Player character (v2): original GTA-style jacket man — Quaternius
+  "Ultimate Animated Character Pack" Suit_Male (CC0), re-proportioned and
+  repainted in Blender with added jacket geometry (see
+  `assets/models-v2/CHARACTER.md`). Converter generation was attempted first;
+  free HF quota was exhausted that day.
+- Buildings/props (v2): real GLB models, no code-built boxes in main views.
+  Village house, bank and tree were generated with Fuad's own
+  [Porag 2D to 3D AI](https://poragme.github.io/porag-2d-to-3d-ai/)
+  converter pipeline (Hunyuan3D-2mini engine; SF3D quota was exhausted, and
+  the generated shop failed on quota so shops are CC0). Shops, houses,
+  police station block, pine, lamp, bench and crate: Kenney packs (CC0).
+  Mosque: Mint CC0 library. Market stall: Quaternius via Poly Pizza (CC0).
+  Full per-file provenance: `assets/models-v2/CREDITS.md`.
 - Vehicle models (police car, sedan, sports car, pickup, helicopter, plane,
   fighter jet, speed boat): CC0 1.0 models from the
   [Mint free CC0 3D model library](https://mint.gg/free-3d-models)
@@ -49,8 +61,8 @@ open `http://localhost:8000`. (ES modules need http, not file://.)
 - People NPC models: Quaternius Ultimate Animated Character Pack (CC0),
   converted to GLB and decimated.
 - Three.js (MIT licence), vendored in `lib/`.
-- Town, village, buildings, textures: procedural code in `game.js`,
-  grown from Fuad's Wren Hollow Three.js town scene.
+- Roads, ground, water, sky, lighting and small props: procedural code in
+  `game.js`, grown from Fuad's Wren Hollow Three.js town scene.
 
 Stylized-real low-poly look, designed to run on modest PCs (integrated
 graphics, 8 GB RAM) in a desktop browser.

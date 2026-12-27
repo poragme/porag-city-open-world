@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Porag City — Open World</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23146b3a'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>P</text></svg>">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:Arial,Helvetica,sans-serif;background:#87b5d9}
+#game{position:fixed;inset:0}canvas{display:block}
+.panel{background:rgba(10,22,18,.72);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;backdrop-filter:blur(4px)}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}
+#topLeft{position:absolute;top:12px;left:12px;padding:10px 14px;font-size:18px;font-weight:bold;line-height:1.35}
+#stars{color:#ffd23e;letter-spacing:2px;font-size:16px}
+#clock{position:absolute;top:12px;right:12px;padding:9px 13px;font-weight:bold}
+#mission{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:9px 16px;text-align:center;max-width:min(560px,72vw)}
+#mission b{color:#ffe27a}#missionDist{font-size:13px;opacity:.9}
+#prompt{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);padding:9px 18px;font-size:18px;font-weight:bold;display:none}
+#toast{position:absolute;bottom:34%;left:50%;transform:translateX(-50%);padding:11px 20px;font-size:20px;font-weight:bold;color:#ffe27a;display:none;text-align:center}
+#speedo{position:absolute;right:14px;bottom:14px;padding:10px 14px;text-align:right;font-weight:bold}
+#speedo .big{font-size:30px}
+#minimapWrap{position:absolute;left:12px;bottom:12px;padding:6px}
+#minimap{display:block;border-radius:8px}
+#helpHint{position:absolute;right:14px;bottom:96px;padding:7px 11px;font-size:13px}
+#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(rgba(6,30,20,.25),rgba(6,30,20,.55));z-index:5}
+#menuCard{width:min(620px,92vw);padding:28px 30px;text-align:center;background:rgba(8,26,20,.82);color:#fff;border-radius:20px;border:1px solid rgba(255,255,255,.3)}
+#menuCard h1{margin:0;font-size:52px;letter-spacing:1px}#menuCard h1 span{color:#ffd23e}
+#menuCard p{margin:8px 0 4px;font-size:17px;opacity:.95}
+#playBtn{margin-top:18px;font-size:24px;font-weight:bold;padding:14px 54px;border:0;border-radius:14px;background:#1d9e57;color:#fff;cursor:pointer}
+#playBtn:hover{background:#24b968}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px;text-align:left;margin:18px auto 4px;max-width:500px;font-size:15px}
+.controls b{background:#fff;color:#123;border-radius:5px;padding:1px 7px;margin-right:6px;font-size:13px}
+#loadMsg{margin-top:12px;font-size:14px;color:#ffe27a;min-height:18px}
+#pause,#bigmap{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);z-index:6}
+#pauseCard{padding:24px 30px;color:#fff;max-width:min(560px,92vw)}
+#pauseCard h2{margin-top:0}
+#bigmap canvas{border-radius:14px;border:2px solid rgba(255,255,255,.5)}
+#touch{position:fixed;inset:auto 0 0 0;display:none;justify-content:space-between;padding:0 14px 92px;pointer-events:none;z-index:4}
+.tgroup{display:flex;gap:10px;pointer-events:auto}
+.tbtn{width:62px;height:62px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(10,22,18,.55);color:#fff;font-size:22px;font-weight:bold}
+@media(max-width:700px){#menuCard h1{font-size:36px}.controls{grid-template-columns:1fr}#mission{font-size:13px;top:64px}#helpHint{display:none}}
+</style></head><body>
+<div id="game"></div>
+<div id="hud">
+ <div id="topLeft" class="panel"><div id="money">TK 500</div><div id="stars"></div></div>
+ <div id="mission" class="panel"><b id="missionTitle">Mission</b><div id="missionText"></div><div id="missionDist"></div></div>
+ <div id="clock" class="panel">10:00</div>
+ <div id="prompt" class="panel"></div><div id="toast" class="panel"></div>
+ <div id="minimapWrap" class="panel"><canvas id="minimap" width="168" height="168"></canvas></div>
+ <div id="helpHint" class="panel">E enter/exit &nbsp; M map &nbsp; H horn &nbsp; P pause</div>
+ <div id="speedo" class="panel"><span class="big" id="speed">0</span> km/h<div id="vehName">On foot</div></div>
+</div>
+<div id="touch"><div class="tgroup"><button class="tbtn" data-k="KeyA">&#9664;</button><button class="tbtn" data-k="KeyD">&#9654;</button></div>
+<div class="tgroup"><button class="tbtn" data-k="KeyE">E</button><button class="tbtn" data-k="Space">^</button><button class="tbtn" data-k="KeyS">&#9660;</button><button class="tbtn" data-k="KeyW">&#9650;</button></div></div>
+<div id="menu"><div id="menuCard">
+ <h1>PORAG <span>CITY</span></h1><p>Open World &mdash; town, village, river, bank, police, airport</p>
+ <p>Drive cars, sail the boat, fly the helicopter, plane and fighter jet. Finish missions, earn TK. Police only fine you &mdash; no fighting.</p>
+ <button id="playBtn">PLAY</button><div id="loadMsg">Loading city models...</div>
+ <div class="controls">
+  <div><b>W A S D</b> move / drive</div><div><b>Shift</b> run</div>
+  <div><b>Space</b> jump / brake / fly up</div><div><b>E</b> enter / exit vehicle</div>
+  <div><b>Mouse drag</b> camera</div><div><b>Wheel</b> zoom</div>
+  <div><b>C</b> fly down</div><div><b>H</b> horn</div>
+  <div><b>M</b> big map</div><div><b>P</b> pause / help</div>
+ </div>
+</div></div>
+<div id="pause"><div id="pauseCard" class="panel"><h2>Paused</h2>
+<p>WASD move/drive &middot; Shift run &middot; Space jump/brake/fly up &middot; C fly down<br>
+E enter/exit &middot; H horn &middot; M map &middot; Mouse drag camera &middot; Wheel zoom</p>
+<p>Follow the yellow beacon to finish missions and earn TK. Hitting things or speeding near police raises wanted stars; police will chase and fine you.</p>
+<p>Press P to continue.</p></div></div>
+<div id="bigmap"><canvas id="bigmapCanvas" width="640" height="640"></canvas></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/"}}</script>
+<script type="module" src="./game.js"></script>
+</body></html>

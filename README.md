@@ -6,6 +6,20 @@ fly a helicopter, a propeller plane and a fighter jet, finish missions and
 earn TK. Police chase and fine you if you cause trouble — there is no
 fighting or shooting.
 
+## v4 design + movement
+
+- New look: richer sky/sun/fog, warmer tone mapping, muted grass and
+  pastel building tints, shop signs and striped awnings facing the street,
+  smaller cleaner HUD/minimap, menu over a live city backdrop, vignette grade
+- Closer, lower third-person camera with smooth lag, speed FOV kick and
+  building collision pull-in
+- On-foot movement: smooth acceleration, walk/run/sprint gaits with
+  idle-walk animation blending, turn lean, forward lean, jump with
+  landing squash, camera gently follows behind while running forward
+- Cars: steering smoothing, acceleration taper, stronger braking,
+  handbrake drift (Space while steering), body roll and pitch
+- NPCs turn smoothly; train accelerates gently and sways
+
 ## World
 
 - Big map (about 920 x 920 m): main town, New Town in the east, two villages,

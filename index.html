@@ -9,7 +9,11 @@
 .panel{background:rgba(10,22,18,.72);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;backdrop-filter:blur(4px)}
 #hud{position:fixed;inset:0;pointer-events:none;display:none}
 #topLeft{position:absolute;top:12px;left:12px;padding:10px 14px;font-size:18px;font-weight:bold;line-height:1.35}
-#stars{color:#ffd23e;letter-spacing:2px;font-size:16px}
+#stars{letter-spacing:3px;font-size:34px;line-height:1.05;text-shadow:0 2px 6px rgba(0,0,0,.55)}
+.starOn{color:#ffd23e}.starOff{color:rgba(255,255,255,.38)}
+.wantedPulse{animation:starPulse .7s ease-in-out infinite alternate}
+@keyframes starPulse{from{transform:scale(1)}to{transform:scale(1.13)}}
+#blasterHud{position:absolute;left:12px;bottom:196px;padding:8px 12px;font-size:14px;font-weight:bold}
 #clock{position:absolute;top:12px;right:12px;padding:9px 13px;font-weight:bold}
 #mission{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:9px 16px;text-align:center;max-width:min(560px,72vw)}
 #mission b{color:#ffe27a}#missionDist{font-size:13px;opacity:.9}
@@ -41,31 +45,34 @@
 <div id="game"></div>
 <div id="hud">
  <div id="topLeft" class="panel"><div id="money">TK 500</div><div id="stars"></div></div>
+ <div id="blasterHud" class="panel">Water Blaster &nbsp;F spray</div>
  <div id="mission" class="panel"><b id="missionTitle">Mission</b><div id="missionText"></div><div id="missionDist"></div></div>
  <div id="clock" class="panel">10:00</div>
  <div id="prompt" class="panel"></div><div id="toast" class="panel"></div>
  <div id="minimapWrap" class="panel"><canvas id="minimap" width="168" height="168"></canvas></div>
- <div id="helpHint" class="panel">E enter/exit &nbsp; M map &nbsp; H horn &nbsp; P pause</div>
+ <div id="helpHint" class="panel">E enter/exit/bank/train &nbsp; F water blaster &nbsp; G say hello &nbsp; M map &nbsp; H horn &nbsp; P pause</div>
  <div id="speedo" class="panel"><span class="big" id="speed">0</span> km/h<div id="vehName">On foot</div></div>
 </div>
 <div id="touch"><div class="tgroup"><button class="tbtn" data-k="KeyA">&#9664;</button><button class="tbtn" data-k="KeyD">&#9654;</button></div>
-<div class="tgroup"><button class="tbtn" data-k="KeyE">E</button><button class="tbtn" data-k="Space">^</button><button class="tbtn" data-k="KeyS">&#9660;</button><button class="tbtn" data-k="KeyW">&#9650;</button></div></div>
+<div class="tgroup"><button class="tbtn" data-k="KeyF">F</button><button class="tbtn" data-k="KeyG">G</button><button class="tbtn" data-k="KeyE">E</button><button class="tbtn" data-k="Space">^</button><button class="tbtn" data-k="KeyS">&#9660;</button><button class="tbtn" data-k="KeyW">&#9650;</button></div></div>
 <div id="menu"><div id="menuCard">
  <h1>PORAG <span>CITY</span></h1><p>Open World &mdash; town, village, river, bank, police, airport</p>
- <p>Drive cars, sail the boat, fly the helicopter, plane and fighter jet. Finish missions, earn TK. Police only fine you &mdash; no fighting.</p>
+ <p>Big map: town, New Town, villages, railway station, army base, airport. Drive, sail, fly, ride the train, spray the toy Water Blaster. Police only fine you &mdash; no fighting.</p>
  <button id="playBtn">PLAY</button><div id="loadMsg">Loading city models...</div>
  <div class="controls">
   <div><b>W A S D</b> move / drive</div><div><b>Shift</b> run</div>
   <div><b>Space</b> jump / brake / fly up</div><div><b>E</b> enter / exit vehicle</div>
   <div><b>Mouse drag</b> camera</div><div><b>Wheel</b> zoom</div>
+  <div><b>F</b> Water Blaster spray</div><div><b>G</b> say hello / high five</div>
   <div><b>C</b> fly down</div><div><b>H</b> horn</div>
   <div><b>M</b> big map</div><div><b>P</b> pause / help</div>
  </div>
 </div></div>
 <div id="pause"><div id="pauseCard" class="panel"><h2>Paused</h2>
 <p>WASD move/drive &middot; Shift run &middot; Space jump/brake/fly up &middot; C fly down<br>
-E enter/exit &middot; H horn &middot; M map &middot; Mouse drag camera &middot; Wheel zoom</p>
-<p>Follow the yellow beacon to finish missions and earn TK. Hitting things or speeding near police raises wanted stars; police will chase and fine you.</p>
+E enter/exit car (door opens), bank, train &middot; F Water Blaster &middot; G say hello<br>
+H horn &middot; M map &middot; Mouse drag camera &middot; Wheel zoom</p>
+<p>Follow the yellow beacon to finish missions and earn TK. Speeding, crashes, rushing checkpoints or spraying people near police raises wanted stars (up to 5). More stars = more police chase. Hide and drive safely to lose stars; a fine clears them.</p>
 <p>Press P to continue.</p></div></div>
 <div id="bigmap"><canvas id="bigmapCanvas" width="640" height="640"></canvas></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/"}}</script>

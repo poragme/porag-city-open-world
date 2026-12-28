@@ -8,14 +8,30 @@ fighting or shooting.
 
 ## World
 
-- Town with shops, market stalls, park with gazebo and pond
-- Porag Bank and Police Station (with officers and police cars)
-- Village with homes, mosque, school, pond and fields
-- River with bridge, docks and speed boats
-- Airport with runway, terminal, control tower, plane, fighter jet, helicopter
-- Walking people, traffic cars, day/night cycle, minimap + big map (M)
-- 10 missions: delivery, taxi, bank deposit, village visit, checkpoint race,
-  boat delivery, airport run, helicopter ring, school delivery, jet flight
+- Big map (about 920 x 920 m): main town, New Town in the east, two villages,
+  highways, river with two bridges, airport, fields and hills
+- Downtown tall buildings (Porag Tower, City Plaza, Hotel Porag, Trade Centre)
+  and new house types in town and villages
+- Porag Bank you can walk inside: counters, staff, waiting chairs, vault.
+  The bank deposit mission is finished at a counter inside
+- Railway across the whole map with Porag Station and New Town Station,
+  level crossings with barriers and flashing lights, and a moving train
+  you can ride (press E near the stopped train)
+- Friendly army base in the south-east: parade ground, soldiers, tents,
+  barracks, flag and army trucks (no weapons, delivery mission)
+- Police station, highway patrol cars and three police checkpoints;
+  wanted stars (up to 5) rise for speeding, crashes, checkpoint running
+  and spraying people, and slowly fall when you stay away from police
+- About 229 people: town and market crowds, shoppers, talking groups,
+  school children, station passengers, village people, soldiers, police
+- About 84 parked drivable cars plus 14 traffic cars, police cars and
+  army trucks, with night headlights. Car doors open when you get in/out
+- Toy Water Blaster (hold F): spray water, pop balloons for TK, people
+  jump and laugh when wet. Press G near a person to wave hello.
+  There is no fighting, hitting or shooting
+- 13 missions: delivery, balloon splash, taxi, bank deposit inside,
+  village visit, checkpoint race, boat delivery, airport run, helicopter
+  ring, school delivery, jet flight, army delivery, New Town trip
 
 ## Controls
 
@@ -25,7 +41,9 @@ fighting or shooting.
 | Shift | Run |
 | Space | Jump / brake / fly up |
 | C | Fly down |
-| E | Enter / exit vehicle |
+| E | Enter / exit vehicle, bank door, ride train |
+| F (hold) | Spray toy Water Blaster |
+| G | Wave hello to a nearby person |
 | H | Horn |
 | M | Big map |
 | P | Pause / help |
@@ -40,11 +58,14 @@ open `http://localhost:8000`. (ES modules need http, not file://.)
 
 ## Credits / licences
 
-- Player character (v2): original GTA-style jacket man — Quaternius
-  "Ultimate Animated Character Pack" Suit_Male (CC0), re-proportioned and
-  repainted in Blender with added jacket geometry (see
-  `assets/models-v2/CHARACTER.md`). Converter generation was attempted first;
-  free HF quota was exhausted that day.
+- Player character (v3): new look — black cap, sunglasses, beard, navy
+  hooded jacket over a red tee, cargo trousers and sneakers. Quaternius
+  "Ultimate Animated Character Pack" Casual2_Male (CC0), re-proportioned
+  and repainted in Blender (see `assets/models-v3/CHARACTER-V3.md`).
+- People and soldiers (v3): Quaternius Ultimate Animated Character Pack
+  (CC0), converted FBX to GLB with Walk/Idle clips.
+- Train and tall buildings (v3): Kenney Train Kit and Kenney City Kit
+  (Commercial), both CC0 (opengameart.org).
 - Buildings/props (v2): real GLB models, no code-built boxes in main views.
   Village house, bank and tree were generated with Fuad's own
   [Porag 2D to 3D AI](https://poragme.github.io/porag-2d-to-3d-ai/)

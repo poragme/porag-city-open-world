@@ -6,6 +6,14 @@ fly a helicopter, a propeller plane and a fighter jet, finish missions and
 earn TK. Police chase and fine you if you cause trouble — there is no
 fighting or shooting.
 
+## Screenshots
+
+![Porag City menu](screenshots/01-menu.jpg)
+
+![Walking in Porag City](screenshots/02-walk-town.jpg)
+
+![Driving in Porag City](screenshots/03-driving.jpg)
+
 ## v4 design + movement
 
 - New look: richer sky/sun/fog, warmer tone mapping, muted grass and
